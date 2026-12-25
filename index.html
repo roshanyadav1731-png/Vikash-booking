@@ -49,6 +49,65 @@ h3{margin:8px 0 2px;font-size:1.2rem}
 .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border-radius:12px;padding:8px;margin-top:8px;font-size:.8rem}
 .pay b{display:block;font-size:1.05rem}
 #sum{background:var(--main);color:var(--on)}#sum h2{margin:0;font-size:1.6rem}#sum .due{color:inherit}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+.c h3{font-size:1.5rem;font-weight:700;background:var(--sign);color:#14262b;border-radius:10px;padding:4px 12px;margin:10px 0 4px;overflow-wrap:anywhere}
+html,body{overflow-x:hidden}body{touch-action:pan-y pinch-zoom;min-height:100vh}
+nav button{transition:background .25s,color .25s}button{transition:transform .12s}
+@media(prefers-reduced-motion:no-preference){.c,#list section{animation:rise .35s ease-out backwards}.c:nth-child(2){animation-delay:.06s}.c:nth-child(3){animation-delay:.12s}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+dialog{border:0;border-radius:18px;padding:20px;width:min(320px,88vw);background:var(--card);color:var(--ink);text-align:center}
+dialog::backdrop{background:#0009}
+dialog[open]{animation:rise .2s ease-out}
+dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plus{position:sticky;bottom:18px;display:block;margin-left:auto;width:60px;height:60px;border-radius:50%;background:var(--sign);color:#14262b;border:0;font-size:2rem;line-height:1;box-shadow:0 6px 16px #0006}
+.line{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:.9rem}
+summary{padding:8px 0;font-weight:700}
+.acc summary{background:var(--main);color:var(--on);border-radius:10px;padding:12px;margin:6px 0 8px;font-size:1.15rem;font-weight:700}
+.pay{background:none;padding:0;gap:8px;font-size:.9rem}
+.pay>div{border-radius:14px;padding:10px 8px;font-weight:700;box-shadow:0 4px 14px #0002}.pay b{font-size:1.35rem;overflow-wrap:anywhere}
+.pay>div:nth-child(1){border-bottom:4px solid #4d8dff}.pay>div:nth-child(2){border-bottom:4px solid #24b36b}.pay>div:nth-child(3){border-bottom:4px solid #ff6b4a}
+.line{border-radius:14px;padding:10px 12px;margin-top:8px;font-size:1rem;border-left:5px solid #4d8dff}.line.paid{border-left-color:#24b36b}.line b{font-size:1.2rem}
+.tx .p{width:100%;border:0;background:linear-gradient(135deg,#ff8a3d,#ff4f81);color:#1d0a0f;font-weight:700;font-size:1.1rem;box-shadow:0 6px 18px #ff4f8166}
+#plus{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--sign);border:1px solid #fff9}
+#drv{padding-bottom:90px}
+#drv .c,#drv .pay>div,#drv .line{background:var(--card);border-color:var(--line);}
+#drv .pay>div,#drv .line{background:var(--bg)}
+#drv .pay>div:nth-child(1){border-bottom-color:#4d8dff}#drv .pay>div:nth-child(2){border-bottom-color:#24b36b}#drv .pay>div:nth-child(3){border-bottom-color:#ff6b4a}
+#drv .line{border-left-color:#4d8dff}#drv .line.paid{border-left-color:#24b36b}
+#plus{background:var(--sign);border:0;}
+header{background:var(--card);color:var(--ink);border:0;border-radius:0;box-shadow:0 1px 0 var(--line)}
+#drv .c h3{background:none;color:var(--ink);padding:0}
+.tx .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tx .p{box-shadow:none;background:#178a4c;color:#fff}.tx .p[value=work]{background:#2563c9}
+#drv .c h3{color:#c2410c}
+@media(prefers-color-scheme:dark){#drv .c h3{color:#ffb020}}
+.c,.line{background:var(--card);border-color:var(--line)}.pay>div{background:var(--bg);border:1px solid var(--line)}
+.pay>div:nth-child(1){border-bottom:4px solid #4d8dff}.pay>div:nth-child(2){border-bottom:4px solid #24b36b}.pay>div:nth-child(3){border-bottom:4px solid #ff6b4a}
+.line{border-left:5px solid #4d8dff}.line.paid{border-left-color:#24b36b}
+.tx .row{grid-template-columns:1fr}.tx .p{background:var(--main);color:var(--on)}
+body,input,select,button{font-weight:700}
+label,.pay{color:var(--ink)}
+header button,#plus,.tx .p,.tx .p[value=work]{background:var(--main);color:var(--on);border:0}
+.plate{background:none;color:var(--ink);border:0;padding:0;font-size:1.1rem}
+.tag{border-color:var(--line);color:var(--ink)}
+.c h3,#drv .c h3{background:none;color:var(--main);padding:0;font-size:1.5rem}
+.c,.c.done,#drv .c{border:1px solid var(--line)}
+.pay>div:nth-child(n),#drv .pay>div:nth-child(n){border:1px solid var(--line)}
+.line,.line.paid,#drv .line,#drv .line.paid{border:1px solid var(--line)}
+.way{border-color:var(--line)}.way div:before,.way div:last-child:before{background:var(--main)}
+.ok,#sum .due{color:inherit}.pay .ok{color:var(--ink)}
+#sum{background:var(--card);color:var(--ink)}
+.acc summary{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+:root{--bg:#d9eeeb}
+@media(prefers-color-scheme:dark){:root{--bg:#0a2930;--card:#14363e}}
+header{background:#0d5c63;color:#fff;box-shadow:none;border-bottom:4px solid #f2b705}
+header button{background:#fff;color:#0d5c63}
+h2,.acc summary{color:var(--main)}
+.acc summary{background:var(--bg)}
+.c h3,#drv .c h3{background:#0d5c63;color:#fff;border-radius:10px;padding:6px 12px}
+#sum h2{color:var(--main)}
+.c:not(:has(.acc[open])) [data-a=exit]{display:none}
 </style>
 </head>
 <body>
@@ -76,13 +135,14 @@ h3{margin:8px 0 2px;font-size:1.2rem}
 <label><span data-t="status"></span><select name="status"></select></label>
 <label><span data-t="ref"></span><input name="ref"></label>
 <label><span data-t="drname"></span><select name="driver"></select></label>
+<label><span data-t="dpay"></span><input name="dpay" type="number" min="0"></label>
 </div>
 <p id="pend"></p>
 <div class="row"><button class="p" data-t="save"></button><button type="button" id="cancel" data-t="cancel"></button></div>
 </section></form>
 
 <div id="drv" hidden>
-<form id="dform"><section>
+<form id="dform" hidden><section>
 <div class="g">
 <label><span data-t="drname"></span><input name="name" required></label>
 <label><span data-t="phone"></span><input name="phone" type="tel" required></label>
@@ -97,25 +157,26 @@ h3{margin:8px 0 2px;font-size:1.2rem}
 </section></form>
 <div id="drivers"></div>
 </div>
+<button type="button" id="plus" aria-label="Add driver">+</button>
 <p id="warn" class="due" role="alert"></p>
 </main>
+<dialog id="ask"><h2 id="askq"></h2><p id="askt"></p><div><button type="button" id="no"></button><button type="button" id="yes" class="p"></button></div></dialog>
 <script>
 const T={
-title:['Vikash Vehicle Booking','विकाश वाहन बुकिंग'],list:['Bookings','बुकिंग'],new:['New','नई'],drv:['Drivers','ड्राइवर'],drname:['Driver name','ड्राइवर का नाम'],vno:['Vehicle number','गाड़ी नंबर'],lic:['Licence number','लाइसेंस नंबर'],addr:['Address','पता'],upi:['UPI ID','UPI ID'],qr:['Payment QR code photo','पेमेंट QR कोड की फ़ोटो'],showqr:['Show QR','QR दिखाएँ'],nodrv:['No drivers yet.','अभी कोई ड्राइवर नहीं।'],none:['Not assigned','तय नहीं'],badimg:['This image could not be read.','यह फ़ोटो नहीं पढ़ी जा सकी।'],
+title:['Vikash Vehicle Booking','विकाश वाहन बुकिंग'],list:['Bookings','बुकिंग'],new:['New','नई'],drv:['Drivers','ड्राइवर'],drname:['Driver name','ड्राइवर का नाम'],vno:['Vehicle number','गाड़ी नंबर'],lic:['Licence number','लाइसेंस नंबर'],addr:['Address','पता'],upi:['UPI ID','UPI ID'],qr:['Payment QR code photo','पेमेंट QR कोड की फ़ोटो'],showqr:['Show QR','QR दिखाएँ'],earned:['Driver earned','ड्राइवर की कमाई'],gave:['Paid','दिया'],left:['Remaining','बाकी'],extra:['Paid extra','ज़्यादा दिया'],account:['Payments and trips','भुगतान और यात्राएँ'],kind:['Entry type','एंट्री का प्रकार'],eamt:['Driver earning (₹)','ड्राइवर की कमाई (₹)'],pamt:['Paid to driver (₹)','ड्राइवर को दिया (₹)'],day:['Date','तारीख'],note:['Note','नोट'],addpaid:['Add payment','भुगतान जोड़ें'],addwork:['Add earning','कमाई जोड़ें'],dpay:['Driver charge (₹)','ड्राइवर का पैसा (₹)'],exit:['Exit','बाहर निकलें'],nodrv:['No drivers yet.','अभी कोई ड्राइवर नहीं।'],none:['Not assigned','तय नहीं'],badimg:['This image could not be read.','यह फ़ोटो नहीं पढ़ी जा सकी।'],
 search:['Search name, phone, place, reference','नाम, फ़ोन, जगह या रेफ़रेंस खोजें'],name:['Customer name','ग्राहक का नाम'],phone:['Mobile number','मोबाइल नंबर'],date:['Journey date','यात्रा की तारीख'],vehicle:['Vehicle','वाहन'],from:['From','कहाँ से'],to:['To','कहाँ तक'],total:['Final payment (₹)','कुल तय राशि (₹)'],adv:['Advance received (₹)','एडवांस मिला (₹)'],pending:['Pending','बाकी'],status:['Order status','ऑर्डर की स्थिति'],ref:['Reference (optional)','रेफ़रेंस (वैकल्पिक)'],save:['Save','सेव करें'],cancel:['Cancel','रद्द करें'],
 booked:['Booked','बुक'],going:['On trip','यात्रा पर'],done:['Completed','पूरा'],off:['Cancelled','रद्द'],paid:['Paid','पूरा भुगतान'],part:['Partly paid','आंशिक भुगतान'],unpaid:['Unpaid','भुगतान बाकी'],
-edit:['Edit','बदलें'],del:['Delete','हटाएँ'],sure:['Tap again to confirm','पक्का करने के लिए फिर दबाएँ'],full:['Mark fully paid','पूरा भुगतान मिला'],call:['Call','कॉल'],count:['Active bookings','चालू बुकिंग'],empty:['No bookings yet. Tap New to add one.','अभी कोई बुकिंग नहीं। जोड़ने के लिए “नई” दबाएँ।'],
+edit:['Edit','बदलें'],del:['Delete','हटाएँ'],sure:['Are you sure?','क्या आप पक्का हैं?'],yes:['Confirm','पक्का करें'],full:['Mark fully paid','पूरा भुगतान मिला'],call:['Call','कॉल'],count:['Active bookings','चालू बुकिंग'],empty:['No bookings yet. Tap New to add one.','अभी कोई बुकिंग नहीं। जोड़ने के लिए “नई” दबाएँ।'],
 
 backup:['Backup','बैकअप'],exp:['Download backup','बैकअप डाउनलोड करें'],imp:['Restore backup','बैकअप वापस लाएँ'],
 nosave:['This browser is not saving data. Download a backup.','यह ब्राउज़र डेटा सेव नहीं कर रहा। बैकअप डाउनलोड करें।'],clash:['Another booking exists on this date. Save again to confirm.','इस तारीख पर पहले से बुकिंग है। पक्का करने के लिए फिर सेव करें।'],over:['Advance cannot be more than the final payment.','एडवांस कुल राशि से ज़्यादा नहीं हो सकता।'],bad:['This backup file could not be read.','यह बैकअप फ़ाइल नहीं पढ़ी जा सकी।']};
-function armed(b){if(b.dataset.ok)return true;const old=b.textContent;b.dataset.ok=1;b.textContent=t('sure');setTimeout(()=>{delete b.dataset.ok;b.textContent=old},3000);return false}
 const $=s=>document.querySelector(s),F=$('#form');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let data=get('vk_data',[]),L=get('vk_lang',0),edit=null,okDate='';
 const t=k=>T[k][L],money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{$('#warn').textContent=t('nosave')}};
-function show(v){['list','form','drv'].forEach(i=>$('#'+i).hidden=i!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#warn').textContent=''}
+function show(v){$('#plus').hidden=v!=='drv'||!$('#dform').hidden;if(v==='drv')drivers();['list','form','drv'].forEach(i=>$('#'+i).hidden=i!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#warn').textContent=''}
 function lang(){
  document.documentElement.lang=L?'hi':'en';$('#lang').textContent=L?'English':'हिन्दी';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -155,7 +216,6 @@ F.onsubmit=e=>{e.preventDefault();
 $('#items').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
  const b=data.find(x=>x.id==e.target.closest('.c').dataset.id);
  if(a==='edit'){reset();edit=b.id;for(const k in b)if(F[k])F[k].value=b[k];pend();return show('form')}
- if((a==='full'||a==='del')&&!armed(e.target))return;
  if(a==='full')b.adv=b.total;
  if(a==='del')data=data.filter(x=>x!==b);
  put('vk_data',data);render();
@@ -164,20 +224,35 @@ $('#exp').onclick=async()=>{const text=JSON.stringify({bookings:data,drivers:drv
  if(C?.isNativePlatform()){try{const {Filesystem,Share}=C.Plugins,f=await Filesystem.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});await Share.share({files:[f.uri]})}catch{}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click()};
 $('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),d=Array.isArray(j)?j:j.bookings,v=j.drivers||[];
- if(!Array.isArray(d)||!d.every(b=>Number.isFinite(b.id)&&typeof b.date==='string'&&T[b.status]&&Number.isFinite(b.total)&&Number.isFinite(b.adv))||!v.every(x=>Number.isFinite(x.id)&&typeof x.name==='string'))throw 0;
+ if(!Array.isArray(d)||!d.every(b=>Number.isFinite(b.id)&&typeof b.date==='string'&&T[b.status]&&Number.isFinite(b.total)&&Number.isFinite(b.adv))||!v.every(x=>Number.isFinite(x.id)&&typeof x.name==='string'&&(x.tx||[]).every(y=>typeof y.date==='string'&&Number.isFinite(y.amt))))throw 0;
  const merge=(a,b)=>[...new Map(a.concat(b).map(x=>[x.id,x])).values()];
  data=merge(data,d);drv=merge(drv,v);put('vk_data',data);put('vk_drv',drv);drivers();render();show('list')}catch{$('#warn').textContent=t('bad')}};
 const D=$('#dform');
-let drv=get('vk_drv',[]),dedit=null,qr='';
+let drv=get('vk_drv',[]),dedit=null,qr='',opened=null;
 const dr=id=>drv.find(d=>d.id==id);
 const qrBox=d=>d.qr?`<details><summary>${t('showqr')}</summary><img class="qr" alt="QR" src="${esc(d.qr)}">${esc(d.upi)}</details>`:'';
 const preview=()=>{$('#qrview').hidden=!qr;if(qr)$('#qrview').src=qr};
-function dreset(){dedit=null;qr='';D.reset();preview()}
+const dopen=o=>{D.hidden=!o;$('#drivers').hidden=$('#plus').hidden=o};
+function dreset(){dopen(false);dedit=null;qr='';D.reset();preview()}
+$('#plus').onclick=()=>{dreset();dopen(true);D.scrollIntoView()};
 function drivers(){
  const s=F.driver.value;
  F.driver.innerHTML=`<option value="">${t('none')}</option>`+drv.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');F.driver.value=s;
- $('#drivers').innerHTML=drv.map(d=>`<div class="c" data-id="${d.id}"><b>${esc(d.name)}</b><div>${esc([d.phone,d.vno,d.lic,d.addr,d.upi].filter(Boolean).join(', '))}</div>${qrBox(d)}
-<div class="row"><button data-a="edit">${t('edit')}</button><a class="b" href="tel:${esc(d.phone)}">${t('call')}</a><button data-a="del">${t('del')}</button></div></div>`).join('')||`<p>${t('nodrv')}</p>`;
+ $('#drivers').innerHTML=drv.map(d=>{
+  const trips=data.filter(b=>b.driver==d.id&&b.status!=='off'),tx=d.tx||[],sum=k=>tx.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amt),0);
+  const earned=trips.reduce((a,b)=>a+(Number(b.dpay)||0),0)+sum('work'),paid=sum('paid'),left=earned-paid,day=v=>esc(String(v).split('-').reverse().join('-'));
+  return `<div class="c" data-id="${d.id}"><h3>${esc(d.name)}</h3>
+<details class="acc"${opened==d.id?' open':''}><summary>${t('account')}</summary>
+<form class="tx"><div class="g"><label>${t('eamt')}<input name="eamt" type="number" min="1" required></label>
+<label>${t('pamt')}<input name="pamt" type="number" min="1" required></label>
+<label>${t('day')}<input name="date" type="date" value="${new Date().toLocaleDateString('en-CA')}" required></label>
+<label>${t('note')}<input name="note"></label></div><div class="row"><button class="p">${t('save')}</button></div></form>
+${trips.map(b=>`<div class="line"><span>${day(b.date)} | ${esc(b.from)} ➝ ${esc(b.to)}</span><b>${money(Number(b.dpay)||0)}</b></div>`).join('')}
+</details>
+<div>${esc([d.phone,d.vno,d.lic,d.addr].filter(Boolean).join(', '))}</div>
+<div class="pay"><div>${t('earned')}<b>${money(earned)}</b></div><div class="ok">${t('gave')}<b>${money(paid)}</b></div><div class="${left>0?'due':'ok'}">${t(left<0?'extra':'left')}<b>${money(Math.abs(left))}</b></div></div>
+${qrBox(d)}
+<div class="row"><button data-a="edit">${t('edit')}</button><a class="b" href="tel:${esc(d.phone)}">${t('call')}</a><button data-a="del">${t('del')}</button><button data-a="exit">${t('exit')}</button></div></div>`}).join('')||`<p>${t('nodrv')}</p>`;
 }
 $('#qrfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const i=await createImageBitmap(f),k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');
@@ -185,13 +260,47 @@ $('#qrfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  qr=c.toDataURL('image/jpeg',.92);preview()}catch{$('#warn').textContent=t('badimg')}};
 $('#dcancel').onclick=dreset;
 D.onsubmit=e=>{e.preventDefault();
- const d=Object.fromEntries(new FormData(D));d.id=dedit||Date.now();d.qr=qr;
+ const d=Object.fromEntries(new FormData(D));d.id=dedit||Date.now();d.qr=qr;d.tx=dr(d.id)?.tx||[];
  drv=drv.filter(x=>x.id!==d.id).concat(d);dreset();$('#warn').textContent='';put('vk_drv',drv);drivers();render()};
+$('#drivers').onsubmit=e=>{e.preventDefault();const d=dr(e.target.closest('.c').dataset.id),x=Object.fromEntries(new FormData(e.target));
+ const now=Date.now(),add=[['work',x.eamt],['paid',x.pamt]].filter(a=>+a[1]>0).map(([type,v],i)=>({id:now+i,type,amt:+v,date:x.date,note:x.note}));d.tx=(e.target.dataset.all?[]:d.tx||[]).concat(add);opened=d.id;put('vk_drv',drv);drivers()};
+$('#drivers').oninput=e=>{const f=e.target.form;if(f){f.eamt.required=!f.pamt.value;f.pamt.required=!f.eamt.value}};
 $('#drivers').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
  const d=dr(e.target.closest('.c').dataset.id);
- if(a==='edit'){dreset();dedit=d.id;for(const k in d)if(D[k])D[k].value=d[k];qr=d.qr||'';preview();return D.scrollIntoView()}
- if(!armed(e.target))return;
+ const card=e.target.closest('.c');
+ if(a==='edit'&&card.querySelector('.acc[open]')){const f=card.querySelector('.tx'),tx=(d.tx||[]).slice().sort((x,y)=>x.date.localeCompare(y.date)),last=tx[tx.length-1];
+  const sum=k=>tx.filter(x=>x.type===k).reduce((n,x)=>n+Number(x.amt),0);
+  f.dataset.all=1;f.eamt.value=sum('work');f.pamt.value=sum('paid');f.eamt.min=f.pamt.min=0;f.eamt.required=f.pamt.required=false;
+  if(last){f.date.value=last.date;f.note.value=last.note||''}return f.scrollIntoView({behavior:'smooth'})}
+ if(a==='edit'){dreset();dedit=d.id;for(const k in d)if(D[k])D[k].value=d[k];qr=d.qr||'';dopen(true);preview();return D.scrollIntoView()}
+ if(a==='exit'){opened=null;return drivers()}
  drv=drv.filter(x=>x!==d);dreset();put('vk_drv',drv);drivers();render()};
+let start=null,dx=0,side=null;
+const V=['list','form','drv'],cur=()=>V.findIndex(id=>!$('#'+id).hidden),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slide=(el,from,ms)=>el.animate([{transform:`translateX(${from})`,opacity:.4},{transform:'none',opacity:1}],{duration:calm?0:ms,easing:'cubic-bezier(.22,.8,.3,1)'});
+document.addEventListener('touchstart',e=>{dx=0;side=null;start=e.touches.length===1&&!e.target.closest('input[type=file],dialog')&&!$('#ask').open?e.touches[0]:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(!start||e.touches.length>1)return;
+ const x=e.touches[0].clientX-start.clientX,y=e.touches[0].clientY-start.clientY;
+ if(side===null){if(Math.abs(x)<10&&Math.abs(y)<10)return;side=Math.abs(x)>Math.abs(y)}
+ if(!side)return;dx=x;const i=cur(),end=!V[i+(x<0?1:-1)];
+ $('#'+V[i]).style.transform=`translateX(${end?x/5:x}px)`},{passive:true});
+function release(cancel){if(!start)return;start=null;if(!side)return;
+ const i=cur(),el=$('#'+V[i]),n=i+(dx<0?1:-1);el.style.transform='';
+ if(cancel||Math.abs(dx)<50||!V[n])return slide(el,dx/(V[n]?1:5)+'px',200);
+ show(V[n]);slide($('#'+V[n]),dx<0?'100%':'-100%',300);scrollTo(0,0)}
+document.addEventListener('touchend',()=>release(false));
+document.addEventListener('touchcancel',()=>release(true));
+$('#nav').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)slide($('#'+v),'40px',250)});
+const box=$('#ask');let passed=null;
+document.addEventListener('click',e=>{const b=e.target.closest('#items [data-a=full],#items [data-a=del],#drivers [data-a=del],#drivers [data-a=tx],form .row button.p,#exp,#imp');
+ if(!b)return;if(b===passed){passed=null;return}
+ if(b.type==='submit'&&b.form&&!b.form.checkValidity())return;
+ e.preventDefault();e.stopPropagation();
+ const name=b.closest('.c')?.querySelector('h3,b')?.textContent||'';
+ $('#askq').textContent=t('sure');$('#askt').textContent=(b.id==='imp'?t('imp'):b.textContent)+(name?': '+name:'');
+ $('#no').textContent=t('cancel');$('#yes').textContent=t('yes');
+ $('#yes').onclick=()=>{box.close();passed=b;b.click()};box.showModal()},true);
+box.onclick=e=>{if(e.target.id!=='yes')box.close()};
 show('list');lang();
 </script>
 </body>
