@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vikash Vehicle Booking</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#566a70;--line:#c9d5d4;--main:#0d5c63;--on:#fff;--sign:#f2b705;--due:#b23a1f;--ok:#1f7a45}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c20;--card:#182a30;--ink:#e8f0ef;--mute:#9db1b5;--line:#31474e;--main:#5cc2c4;--on:#08252a;--due:#ff8a6b;--ok:#6fd297}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Noto Sans Devanagari',sans-serif}
+header{background:var(--main);color:var(--on);padding:14px;border-bottom:6px solid var(--sign);display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
+main{max-width:640px;margin:auto;padding:12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+button,input,select,a.b{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px;min-width:0}
+button,a.b{cursor:pointer;text-decoration:none;display:inline-block}
+.p,nav .on{background:var(--main);color:var(--on);border-color:var(--main)}
+input,select{width:100%}input[type=checkbox]{width:auto}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+section,.c{background:var(--card);border-radius:8px;padding:12px;margin-bottom:10px}
+.c{border-left:6px solid var(--sign)}
+.due{color:var(--due);font-weight:700}.ok{color:var(--ok);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qr{display:block;width:220px;max-width:100%;margin:8px 0;background:#fff;padding:6px}
+[hidden]{display:none!important}
+body{font-family:Mukta,system-ui,'Noto Sans Devanagari',sans-serif;padding-bottom:20px}
+h1,h2,h3,.pay b,.plate{font-family:'Baloo 2',Mukta,system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0d5c63,#083b45);color:#fff;border-radius:0 0 22px 22px;padding:18px 16px}
+header button{background:var(--sign);color:#14262b;border:0;border-radius:20px;padding:6px 16px;font-weight:700}
+nav{position:sticky;top:0;z-index:2;background:var(--card);padding:5px;border-radius:14px;box-shadow:0 4px 14px #0002}
+nav button{border:0;border-radius:10px;padding:9px 2px}
+button,a.b,input,select{border-radius:10px}
+button:active{transform:scale(.96)}
+button[data-ok]{background:var(--due);color:var(--bg);border-color:var(--due)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+section,.c{border-radius:16px;box-shadow:0 3px 12px #0001}
+.c{border:1px solid var(--line);border-left:1px solid var(--line);padding:14px}
+.c.done{border-color:var(--ok)}.c.off{opacity:.65}
+.top{display:flex;justify-content:space-between;align-items:center}
+.plate{background:var(--sign);color:#14262b;border:2px solid #14262b;border-radius:6px;padding:0 10px;font-weight:700}
+.tag{border:1px solid var(--main);color:var(--main);border-radius:20px;padding:0 12px;font-size:.85rem}
+h3{margin:8px 0 2px;font-size:1.2rem}
+.way{border-left:3px dashed var(--main);margin:8px 0 8px 6px;padding-left:14px}
+.way div{position:relative}.way div:before{content:'';position:absolute;left:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--main)}
+.way div:last-child:before{background:var(--sign)}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border-radius:12px;padding:8px;margin-top:8px;font-size:.8rem}
+.pay b{display:block;font-size:1.05rem}
+#sum{background:var(--main);color:var(--on)}#sum h2{margin:0;font-size:1.6rem}#sum .due{color:inherit}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><button id="lang"></button></header>
+<main>
+<nav id="nav"><button data-v="list" data-t="list"></button><button data-v="form" data-t="new"></button><button data-v="drv" data-t="drv"></button></nav>
+
+<div id="list">
+<section class="g" id="sum"></section>
+<input id="q" data-p="search">
+<div id="items" style="margin-top:10px"></div>
+<section><h2 data-t="backup"></h2><div class="row"><button type="button" id="exp" data-t="exp"></button><label><span data-t="imp"></span><input id="imp" type="file" accept=".json"></label></div></section>
+</div>
+
+<form id="form" hidden><section>
+<div class="g">
+<label><span data-t="name"></span><input name="name" required></label>
+<label><span data-t="phone"></span><input name="phone" type="tel"></label>
+<label><span data-t="date"></span><input name="date" type="date" required></label>
+<label><span data-t="vehicle"></span><input name="vehicle"></label>
+<label><span data-t="from"></span><input name="from" required></label>
+<label><span data-t="to"></span><input name="to" required></label>
+<label><span data-t="total"></span><input name="total" type="number" min="0" required></label>
+<label><span data-t="adv"></span><input name="adv" type="number" min="0" value="0"></label>
+<label><span data-t="status"></span><select name="status"></select></label>
+<label><span data-t="ref"></span><input name="ref"></label>
+<label><span data-t="drname"></span><select name="driver"></select></label>
+</div>
+<p id="pend"></p>
+<div class="row"><button class="p" data-t="save"></button><button type="button" id="cancel" data-t="cancel"></button></div>
+</section></form>
+
+<div id="drv" hidden>
+<form id="dform"><section>
+<div class="g">
+<label><span data-t="drname"></span><input name="name" required></label>
+<label><span data-t="phone"></span><input name="phone" type="tel" required></label>
+<label><span data-t="vno"></span><input name="vno"></label>
+<label><span data-t="lic"></span><input name="lic"></label>
+<label><span data-t="addr"></span><input name="addr"></label>
+<label><span data-t="upi"></span><input name="upi"></label>
+</div>
+<label><span data-t="qr"></span><input id="qrfile" type="file" accept="image/*"></label>
+<img id="qrview" class="qr" alt="QR" hidden>
+<div class="row"><button class="p" data-t="save"></button><button type="button" id="dcancel" data-t="cancel"></button></div>
+</section></form>
+<div id="drivers"></div>
+</div>
+<p id="warn" class="due" role="alert"></p>
+</main>
+<script>
+const T={
+title:['Vikash Vehicle Booking','विकाश वाहन बुकिंग'],list:['Bookings','बुकिंग'],new:['New','नई'],drv:['Drivers','ड्राइवर'],drname:['Driver name','ड्राइवर का नाम'],vno:['Vehicle number','गाड़ी नंबर'],lic:['Licence number','लाइसेंस नंबर'],addr:['Address','पता'],upi:['UPI ID','UPI ID'],qr:['Payment QR code photo','पेमेंट QR कोड की फ़ोटो'],showqr:['Show QR','QR दिखाएँ'],nodrv:['No drivers yet.','अभी कोई ड्राइवर नहीं।'],none:['Not assigned','तय नहीं'],badimg:['This image could not be read.','यह फ़ोटो नहीं पढ़ी जा सकी।'],
+search:['Search name, phone, place, reference','नाम, फ़ोन, जगह या रेफ़रेंस खोजें'],name:['Customer name','ग्राहक का नाम'],phone:['Mobile number','मोबाइल नंबर'],date:['Journey date','यात्रा की तारीख'],vehicle:['Vehicle','वाहन'],from:['From','कहाँ से'],to:['To','कहाँ तक'],total:['Final payment (₹)','कुल तय राशि (₹)'],adv:['Advance received (₹)','एडवांस मिला (₹)'],pending:['Pending','बाकी'],status:['Order status','ऑर्डर की स्थिति'],ref:['Reference (optional)','रेफ़रेंस (वैकल्पिक)'],save:['Save','सेव करें'],cancel:['Cancel','रद्द करें'],
+booked:['Booked','बुक'],going:['On trip','यात्रा पर'],done:['Completed','पूरा'],off:['Cancelled','रद्द'],paid:['Paid','पूरा भुगतान'],part:['Partly paid','आंशिक भुगतान'],unpaid:['Unpaid','भुगतान बाकी'],
+edit:['Edit','बदलें'],del:['Delete','हटाएँ'],sure:['Tap again to confirm','पक्का करने के लिए फिर दबाएँ'],full:['Mark fully paid','पूरा भुगतान मिला'],call:['Call','कॉल'],count:['Active bookings','चालू बुकिंग'],empty:['No bookings yet. Tap New to add one.','अभी कोई बुकिंग नहीं। जोड़ने के लिए “नई” दबाएँ।'],
+
+backup:['Backup','बैकअप'],exp:['Download backup','बैकअप डाउनलोड करें'],imp:['Restore backup','बैकअप वापस लाएँ'],
+nosave:['This browser is not saving data. Download a backup.','यह ब्राउज़र डेटा सेव नहीं कर रहा। बैकअप डाउनलोड करें।'],clash:['Another booking exists on this date. Save again to confirm.','इस तारीख पर पहले से बुकिंग है। पक्का करने के लिए फिर सेव करें।'],over:['Advance cannot be more than the final payment.','एडवांस कुल राशि से ज़्यादा नहीं हो सकता।'],bad:['This backup file could not be read.','यह बैकअप फ़ाइल नहीं पढ़ी जा सकी।']};
+function armed(b){if(b.dataset.ok)return true;const old=b.textContent;b.dataset.ok=1;b.textContent=t('sure');setTimeout(()=>{delete b.dataset.ok;b.textContent=old},3000);return false}
+const $=s=>document.querySelector(s),F=$('#form');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let data=get('vk_data',[]),L=get('vk_lang',0),edit=null,okDate='';
+const t=k=>T[k][L],money=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{$('#warn').textContent=t('nosave')}};
+function show(v){['list','form','drv'].forEach(i=>$('#'+i).hidden=i!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#warn').textContent=''}
+function lang(){
+ document.documentElement.lang=L?'hi':'en';$('#lang').textContent=L?'English':'हिन्दी';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ const s=F.status.value||'booked';
+ F.status.innerHTML=['booked','going','done','off'].map(k=>`<option value="${k}">${t(k)}</option>`).join('');F.status.value=s;
+ render();pend();drivers();
+}
+function render(){
+ const live=data.filter(b=>b.status!=='off'),due=live.reduce((a,b)=>a+b.total-b.adv,0);
+ $('#sum').innerHTML=`<div>${t('count')}<h2>${live.filter(b=>b.status!=='done').length}</h2></div><div>${t('pending')}<h2 class="due">${money(due)}</h2></div>`;
+ const q=$('#q').value.toLowerCase();
+ const rows=data.filter(b=>[b.name,b.phone,b.from,b.to,b.ref,b.date].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.date.localeCompare(b.date));
+ $('#items').innerHTML=rows.map(b=>{const p=b.total-b.adv;return `<div class="c ${b.status}" data-id="${b.id}">
+<div class="top"><span class="plate">${esc(b.date.split('-').reverse().join('-'))}</span><span class="tag">${t(b.status)}</span></div>
+<h3>${esc(b.name)}</h3>
+<div class="way"><div>${esc(b.from)}</div><div>${esc(b.to)}</div></div>
+<div>${esc(b.vehicle)}${b.ref?' ('+esc(b.ref)+')':''}</div>
+${dr(b.driver)?`<div>${t('drname')}: ${esc(dr(b.driver).name)} (${esc(dr(b.driver).phone)})</div>${qrBox(dr(b.driver))}`:''}
+<div class="pay"><div>${t('total')}<b>${money(b.total)}</b></div><div>${t('adv')}<b>${money(b.adv)}</b></div><div class="${p?'due':'ok'}">${t(!p?'paid':b.adv?'part':'unpaid')}<b>${money(p)}</b></div></div>
+<div class="row"><button data-a="edit">${t('edit')}</button>${p&&b.status!=='off'?`<button data-a="full">${t('full')}</button>`:''}
+${b.phone?`<a class="b" href="tel:${esc(b.phone)}">${t('call')}</a>`:''}
+<button data-a="del">${t('del')}</button></div></div>`}).join('')||`<p>${t('empty')}</p>`;
+}
+const pend=()=>$('#pend').innerHTML=`${t('pending')}: <b class="due">${money((+F.total.value||0)-(+F.adv.value||0))}</b>`;
+function reset(){edit=null;okDate='';F.reset();pend()}
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(v){if(v==='form')reset();show(v)}};
+$('#lang').onclick=()=>{L=1-L;put('vk_lang',L);lang()};
+$('#q').oninput=render;F.oninput=pend;
+$('#cancel').onclick=()=>{reset();show('list')};
+F.onsubmit=e=>{e.preventDefault();
+ const b=Object.fromEntries(new FormData(F));b.total=+b.total;b.adv=+b.adv;b.id=edit||Date.now();
+ if(b.adv>b.total)return $('#warn').textContent=t('over');
+ if(b.status!=='off'&&okDate!==b.date&&data.some(x=>x.id!==b.id&&x.date===b.date&&x.status!=='off')){okDate=b.date;return $('#warn').textContent=t('clash')}
+ data=data.filter(x=>x.id!==b.id).concat(b);reset();show('list');put('vk_data',data);render();
+};
+$('#items').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+ const b=data.find(x=>x.id==e.target.closest('.c').dataset.id);
+ if(a==='edit'){reset();edit=b.id;for(const k in b)if(F[k])F[k].value=b[k];pend();return show('form')}
+ if((a==='full'||a==='del')&&!armed(e.target))return;
+ if(a==='full')b.adv=b.total;
+ if(a==='del')data=data.filter(x=>x!==b);
+ put('vk_data',data);render();
+};
+$('#exp').onclick=async()=>{const text=JSON.stringify({bookings:data,drivers:drv}),name='vikash-bookings.json',C=window.Capacitor;
+ if(C?.isNativePlatform()){try{const {Filesystem,Share}=C.Plugins,f=await Filesystem.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});await Share.share({files:[f.uri]})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click()};
+$('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),d=Array.isArray(j)?j:j.bookings,v=j.drivers||[];
+ if(!Array.isArray(d)||!d.every(b=>Number.isFinite(b.id)&&typeof b.date==='string'&&T[b.status]&&Number.isFinite(b.total)&&Number.isFinite(b.adv))||!v.every(x=>Number.isFinite(x.id)&&typeof x.name==='string'))throw 0;
+ const merge=(a,b)=>[...new Map(a.concat(b).map(x=>[x.id,x])).values()];
+ data=merge(data,d);drv=merge(drv,v);put('vk_data',data);put('vk_drv',drv);drivers();render();show('list')}catch{$('#warn').textContent=t('bad')}};
+const D=$('#dform');
+let drv=get('vk_drv',[]),dedit=null,qr='';
+const dr=id=>drv.find(d=>d.id==id);
+const qrBox=d=>d.qr?`<details><summary>${t('showqr')}</summary><img class="qr" alt="QR" src="${esc(d.qr)}">${esc(d.upi)}</details>`:'';
+const preview=()=>{$('#qrview').hidden=!qr;if(qr)$('#qrview').src=qr};
+function dreset(){dedit=null;qr='';D.reset();preview()}
+function drivers(){
+ const s=F.driver.value;
+ F.driver.innerHTML=`<option value="">${t('none')}</option>`+drv.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');F.driver.value=s;
+ $('#drivers').innerHTML=drv.map(d=>`<div class="c" data-id="${d.id}"><b>${esc(d.name)}</b><div>${esc([d.phone,d.vno,d.lic,d.addr,d.upi].filter(Boolean).join(', '))}</div>${qrBox(d)}
+<div class="row"><button data-a="edit">${t('edit')}</button><a class="b" href="tel:${esc(d.phone)}">${t('call')}</a><button data-a="del">${t('del')}</button></div></div>`).join('')||`<p>${t('nodrv')}</p>`;
+}
+$('#qrfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const i=await createImageBitmap(f),k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');
+ c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+ qr=c.toDataURL('image/jpeg',.92);preview()}catch{$('#warn').textContent=t('badimg')}};
+$('#dcancel').onclick=dreset;
+D.onsubmit=e=>{e.preventDefault();
+ const d=Object.fromEntries(new FormData(D));d.id=dedit||Date.now();d.qr=qr;
+ drv=drv.filter(x=>x.id!==d.id).concat(d);dreset();$('#warn').textContent='';put('vk_drv',drv);drivers();render()};
+$('#drivers').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+ const d=dr(e.target.closest('.c').dataset.id);
+ if(a==='edit'){dreset();dedit=d.id;for(const k in d)if(D[k])D[k].value=d[k];qr=d.qr||'';preview();return D.scrollIntoView()}
+ if(!armed(e.target))return;
+ drv=drv.filter(x=>x!==d);dreset();put('vk_drv',drv);drivers();render()};
+show('list');lang();
+</script>
+</body>
+</html>
